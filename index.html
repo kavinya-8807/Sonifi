@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Modem – text over sound</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Sound Modem</h1>
+<p class="sub">Text → binary → audio tones → speaker → microphone → frequency detection → binary → text. No network involved.</p>
+
+<div class="bar">
+  <span>Bit duration (must be the same on both laptops):</span>
+  <select id="speed" aria-label="Bit duration">
+    <option value="100">100 ms – fast</option>
+    <option value="150" selected>150 ms – recommended</option>
+    <option value="250">250 ms – most reliable</option>
+  </select>
+</div>
+
+<div class="grid">
+  <section class="card tx">
+    <h2>Sender</h2>
+    <label for="msg">Message (up to 32 bytes)</label>
+    <input id="msg" type="text" value="HELLO" maxlength="32" autocomplete="off">
+    <button id="send">Send Data</button>
+    <button id="tone" class="outline">Test tones (14 s)</button>
+    <label>Binary being sent (first byte = length, last byte = checksum)</label>
+    <div class="out" id="bin">—</div>
+    <div class="status" id="sstat"></div>
+  </section>
+
+  <section class="card rx">
+    <h2>Receiver</h2>
+    <button id="listen" class="first">Start Listening</button>
+    <label>Detected binary</label>
+    <div class="out" id="rbin">—</div>
+    <label>Decoded text</label>
+    <div class="big" id="rtext">—</div>
+    <div class="status" id="rstat">Not listening.</div>
+    <div class="status" id="diag"></div>
+    <div class="meters" id="meters"></div>
+  </section>
+</div>
+</main>
+
+<script src="js/protocol.js"></script>
+<script src="js/sender.js"></script>
+<script src="js/receiver.js"></script>
+</body>
+</html>

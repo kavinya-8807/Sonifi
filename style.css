@@ -1,0 +1,30 @@
+:root{--bg:#eef1f4;--card:#fff;--ink:#16202a;--mute:#5d6b78;--line:#d3dae1;--tx:#1d4ed8;--rx:#0f766e;--btn:#fff;--bar:#c9d2da}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1319;--card:#171e26;--ink:#e6edf3;--mute:#8b9aa8;--line:#2b3641;--tx:#7aa7ff;--rx:#4fd1c0;--btn:#06121f;--bar:#2b3641}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;font-size:14px;color:var(--mute)}
+.grid{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card.tx{border-top:4px solid var(--tx)}.card.rx{border-top:4px solid var(--rx)}
+h2{font-size:18px;margin:0 0 12px}
+.tx h2{color:var(--tx)}.rx h2{color:var(--rx)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+input[type=text]{width:100%}
+button{font:inherit;font-weight:600;color:var(--btn);border:0;border-radius:6px;padding:10px 16px;cursor:pointer;margin-top:12px}
+.tx button{background:var(--tx)}.rx button{background:var(--rx)}
+.tx button.outline{margin-left:8px;background:transparent;color:var(--tx);border:1px solid var(--tx)}
+.rx button.first{margin-top:0}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+.out{font:14px/1.5 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;min-height:46px;word-break:break-all}
+.big{font:600 24px/1.3 system-ui,sans-serif;min-height:46px;word-break:break-word}
+.status{font-size:14px;color:var(--mute);margin-top:10px;min-height:21px}
+.meters{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:13px;color:var(--mute);margin-top:6px}
+.track{height:8px;background:var(--bar);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--rx)}
+.ok{color:var(--rx)}.bad{color:#c2410c}
